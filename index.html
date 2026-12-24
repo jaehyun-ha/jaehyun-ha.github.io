@@ -120,6 +120,110 @@
       .contact { margin-top: 18px; column-gap: 21px; font-size: 15px; }
       footer { padding-block: 20px; min-height: 60px; font-size: 12px; }
     }
+
+    /* Publication */
+    body:has(#panel-publication:not([hidden])) main { padding-top: clamp(36px,6vh,64px); }
+    .pub-heading, .pub-categories { display: flex; align-items: center; flex-wrap: wrap; }
+    .pub-heading { gap: 12px; justify-content: space-between; }
+    .pub-heading h1 { font-size: clamp(36px,5vw,52px); }
+    .pub-heading .ko h1 { font-size: clamp(30px,4vw,42px); }
+    #pub-year {
+      font: inherit;
+      font-size: 15px;
+      padding: 8px 0;
+      background: white;
+      color: var(--text);
+      border: 0;
+      cursor: pointer;
+    }
+    .pub-categories {
+      margin-top: 20px;
+      gap: 0 clamp(26px,3vw,38px);
+      border-bottom: 1px solid var(--line);
+      background: white;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    .pub-categories a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 7px;
+      padding-block: 16px;
+      color: var(--muted);
+      text-decoration: none;
+      position: relative;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+    .pub-categories small { font-size: .84em; font-variant-numeric: tabular-nums; }
+    .pub-categories a:hover, .pub-categories a[aria-current] { color: var(--accent); }
+    .pub-categories a[aria-current]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      background: currentColor;
+    }
+    .pub-group:not([hidden]) {
+      display: grid;
+      grid-template-columns: 14% minmax(0, 1fr);
+      align-items: start;
+      padding: 30px 0 32px;
+      border-bottom: 1px solid var(--line);
+    }
+    .pub-group h2 {
+      font: normal 29px/1.1 Georgia, "Times New Roman", serif;
+      letter-spacing: -.025em;
+      margin: 0;
+    }
+    .pub-group ol { list-style: none; padding: 0; margin: 0; }
+    .pub-group li { font-size: 15px; line-height: 1.55; color: var(--muted); }
+    .pub-group li:not([hidden]) ~ li:not([hidden]) { margin-top: 26px; }
+    .pub-group h3 {
+      font: 600 18px/1.45 "Segoe UI", Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      letter-spacing: -.012em;
+      text-wrap: pretty;
+      color: var(--ink);
+      margin: 0 0 5px;
+    }
+    .pub-group h3 a { text-decoration: none; }
+    .pub-group h3 a:hover, .pub-group h3 a:focus-visible, .issue:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+    .pub-group strong { color: var(--text); font-weight: 600; }
+    .pub-group p { overflow-wrap: anywhere; }
+    .pub-group p + p { margin-top: 2px; }
+    .pub-group li:lang(ko) { word-break: keep-all; }
+    .pub-group li:lang(ko) cite { font-style: normal; }
+    .pub-group li:lang(ko) h3 { line-height: 1.6; }
+    .issue { text-underline-offset: 3px; }
+    .pub-type { font-size: .9em; color: var(--accent); }
+    .pub-type::before { content: "·"; margin: 0 8px; color: var(--muted); }
+    .pub-end { display: flex; justify-content: flex-end; margin-top: 20px; }
+    .pub-end button { font-size: 14px; padding: 10px 0; color: var(--accent); }
+    .pub-end button:hover { text-decoration: underline; text-underline-offset: 4px; }
+    @media (max-width: 650px) {
+      .pub-categories { margin-top: 12px; gap: 4px; justify-content: space-between; }
+      .pub-categories a { font-size: clamp(12px,3.5vw,15px); gap: 4px; }
+      #pub-year { font-size: 14px; }
+      .pub-group:not([hidden]) { display: block; padding-block: 24px; }
+      .pub-group h2 { margin-bottom: 14px; font-size: 26px; }
+      .pub-group h3 { font-size: 16px; }
+      .pub-group li { font-size: 14px; }
+      .pub-group li:not([hidden]) ~ li:not([hidden]) { margin-top: 22px; }
+    }
+    @media (max-width: 365px) {
+      .pub-categories a { font-size: 12px; gap: 3px; }
+      .pub-heading h1 { font-size: 32px; }
+    }
+    @media print {
+      .pub-categories, .pub-end, #pub-year { display: none; }
+      .pub-group li { break-inside: avoid; }
+    }
   </style>
 </head>
 <body>
@@ -155,7 +259,346 @@
       </div>
     </section>
 
-    <section role="tabpanel" id="panel-publication" aria-labelledby="tab-publication" tabindex="0" hidden></section>
+    <section role="tabpanel" id="panel-publication" aria-labelledby="tab-publication" tabindex="0" hidden>
+      <div class="pub-heading">
+        <div class="en"><h1>Publications</h1></div>
+        <div class="ko"><h1>연구 실적</h1></div>
+        <select id="pub-year" aria-label="Publication year"><option value="all">All years</option></select>
+      </div>
+      <div class="pub-categories" role="group" aria-label="Publication type / 유형">
+        <a href="#publication" data-filter="all" aria-current="true"><span class="en">All</span><span class="ko">전체</span> <small>49</small></a>
+        <a href="#publication/ssci" data-filter="ssci">SSCI · SCIE <small>22</small></a>
+        <a href="#publication/kci" data-filter="kci">KCI <small>14</small></a>
+        <a href="#publication/others" data-filter="others"><span class="en">Others</span><span class="ko">기타</span> <small>13</small></a>
+      </div>
+
+      <div class="pub-group" data-year="2027">
+        <h2>2027</h2>
+        <ol>
+          <li data-category="ssci" lang="en">
+            <h3><a href="https://doi.org/10.1016/j.apgeog.2026.104275" target="_blank" rel="noopener noreferrer">What sustains urban vitality in shrinking cities? The roles of compactness and network centrality</a></h3>
+            <p>Sangwan Lee, Jeongbae Jeon, <strong>Jaehyun Ha</strong>, Sugie Lee</p>
+            <p><cite>Applied Geography</cite> 198, 104275<span class="pub-type">SSCI</span></p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="pub-group" data-year="2026">
+        <h2>2026</h2>
+        <ol>
+          <li data-category="ssci" lang="en">
+            <h3><a href="https://doi.org/10.1016/j.jtrangeo.2026.104841" target="_blank" rel="noopener noreferrer">Choose your own adventure: How data source selection shapes urban accessibility analyses</a></h3>
+            <p>Geoff Boeing, Jiyoon Kim, Daniele Simon-Thompson, <strong>Jaehyun Ha</strong>, Ruoyu Chen</p>
+            <p><cite>Journal of Transport Geography</cite> 137, 104841<span class="pub-type">SSCI</span></p>
+          </li>
+          <li data-category="ssci" lang="en">
+            <h3><a href="https://doi.org/10.1016/j.apgeog.2026.104122" target="_blank" rel="noopener noreferrer">Seeing what is there—and what is not: Uneven coverage of Google Street View across U.S. metropolitan areas</a></h3>
+            <p><strong>Jaehyun Ha</strong>, Eun Jun Choi, Donghwan Ki</p>
+            <p><cite>Applied Geography</cite> 194, 104122<span class="pub-type">SSCI</span></p>
+          </li>
+          <li data-category="ssci" lang="en">
+            <h3><a href="https://doi.org/10.1080/01441647.2026.2615725" target="_blank" rel="noopener noreferrer">Physical and virtual space: a critical review of accessibility concepts and measurements</a></h3>
+            <p><strong>Jaehyun Ha</strong></p>
+            <p><cite>Transport Reviews</cite> 46(4), 700–724<span class="pub-type">SSCI</span></p>
+          </li>
+          <li data-category="ssci" lang="en">
+            <h3><a href="https://doi.org/10.1016/j.cities.2025.106696" target="_blank" rel="noopener noreferrer">Designing age-friendly streetscapes: Assessing environmental risk factors for falls using street view images</a></h3>
+            <p>Andy Hong, <strong>Jaehyun Ha</strong>, Donghwan Ki, Dong-ah Choi</p>
+            <p><cite>Cities</cite> 170, 106696<span class="pub-type">SSCI</span></p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="pub-group" data-year="2025">
+        <h2>2025</h2>
+        <ol>
+          <li data-category="ssci" lang="en">
+            <h3><a href="https://doi.org/10.1016/j.compenvurbsys.2025.102319" target="_blank" rel="noopener noreferrer">Measuring nuanced walkability: Leveraging ChatGPT’s vision reasoning with multisource spatial data</a></h3>
+            <p>Donghwan Ki, Hojun Lee, Keundeok Park, <strong>Jaehyun Ha</strong>, Sugie Lee</p>
+            <p><cite>Computers, Environment and Urban Systems</cite> 121, 102319<span class="pub-type">SSCI</span></p>
+          </li>
+          <li data-category="ssci" lang="en">
+            <h3><a href="https://doi.org/10.1016/j.trd.2025.104749" target="_blank" rel="noopener noreferrer">Online delivery platforms: Disparities in food access in U.S. metro areas</a></h3>
+            <p><strong>Jaehyun Ha</strong></p>
+            <p><cite>Transportation Research Part D: Transport and Environment</cite> 145, 104749<span class="pub-type">SSCI</span></p>
+          </li>
+          <li data-category="ssci" lang="en">
+            <h3><a href="https://doi.org/10.1016/j.tranpol.2025.03.025" target="_blank" rel="noopener noreferrer">From online deliveries to travel behavior: Socioeconomic insights from 2009, 2017, and 2022</a></h3>
+            <p><strong>Jaehyun Ha</strong></p>
+            <p><cite>Transport Policy</cite> 168, 15–26<span class="pub-type">SSCI</span></p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="pub-group" data-year="2024">
+        <h2>2024</h2>
+        <ol>
+          <li data-category="others" lang="en">
+            <h3><a href="https://doi.org/10.1007/978-3-031-64769-7_11" target="_blank" rel="noopener noreferrer">Curb Management for More Efficient Deliveries</a></h3>
+            <p>Robert B. Binder, Genevieve Giuliano, <strong>Jaehyun Ha</strong></p>
+            <p><cite>Transportation Mobility in Smart Cities</cite> Springer, 297–319<span class="pub-type"><span class="en" lang="en">Book chapter</span><span class="ko" lang="ko">책 챕터</span></span></p>
+          </li>
+          <li data-category="ssci" lang="en">
+            <h3><a href="https://doi.org/10.1016/j.tra.2024.104016" target="_blank" rel="noopener noreferrer">Resilient by design: Simulating street network disruptions across every urban area in the world</a></h3>
+            <p>Geoff Boeing, <strong>Jaehyun Ha</strong></p>
+            <p><cite>Transportation Research Part A: Policy and Practice</cite> 182, 104016<span class="pub-type">SSCI</span></p>
+          </li>
+          <li data-category="ssci" lang="en">
+            <h3><a href="https://doi.org/10.1016/j.cities.2023.104669" target="_blank" rel="noopener noreferrer">Do employment centers matter? Consequences for commuting distance in the Los Angeles region, 2002–2019</a></h3>
+            <p><strong>Jaehyun Ha</strong>, Sugie Lee, Jae Hong Kim, John R. Hipp</p>
+            <p><cite>Cities</cite> 145, 104669<span class="pub-type">SSCI</span></p>
+          </li>
+          <li data-category="ssci" lang="en">
+            <h3><a href="https://doi.org/10.1016/j.tbs.2023.100705" target="_blank" rel="noopener noreferrer">Unveiling the roles of public bike systems: From leisure to multimodal transportation</a></h3>
+            <p>Xuan Li, <strong>Jaehyun Ha</strong>, Sugie Lee</p>
+            <p><cite>Travel Behaviour and Society</cite> 34, 100705<span class="pub-type">SSCI</span></p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="pub-group" data-year="2023">
+        <h2>2023</h2>
+        <ol>
+          <li data-category="ssci" lang="en">
+            <h3><a href="https://doi.org/10.1016/j.trd.2023.103646" target="_blank" rel="noopener noreferrer">Mode choice and the first-/last-mile burden: The moderating effect of street-level walkability</a></h3>
+            <p><strong>Jaehyun Ha</strong>, Donghwan Ki, Sugie Lee, Joonho Ko</p>
+            <p><cite>Transportation Research Part D: Transport and Environment</cite> 116, 103646<span class="pub-type">SSCI</span></p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="pub-group" data-year="2022">
+        <h2>2022</h2>
+        <ol>
+          <li data-category="others" lang="en">
+            <h3><a href="https://rosap.ntl.bts.gov/view/dot/67537" target="_blank" rel="noopener noreferrer">Improving the Accuracy of Intersection Counts and Densities for Measuring Urban Street Network Compactness and Resilience</a></h3>
+            <p>Geoff Boeing, Yuquan Zhou, <strong>Jaehyun Ha</strong></p>
+            <p><cite>METRANS Transportation Center</cite> PSR-CA23-3459<span class="pub-type"><span class="en" lang="en">Research report</span><span class="ko" lang="ko">연구보고서</span></span></p>
+          </li>
+          <li data-category="ssci" lang="en">
+            <h3><a href="https://doi.org/10.1016/j.cities.2022.103892" target="_blank" rel="noopener noreferrer">Do the determinants of COVID-19 transmission differ by epidemic wave? Evidence from U.S. counties</a></h3>
+            <p><strong>Jaehyun Ha</strong>, Sugie Lee</p>
+            <p><cite>Cities</cite> 131, 103892<span class="pub-type">SSCI</span></p>
+          </li>
+          <li data-category="others" lang="en">
+            <h3><a href="https://doi.org/10.5194/isprs-annals-X-4-W3-2022-135-2022" target="_blank" rel="noopener noreferrer">Mobility Resilience of Commute Trips During the COVID-19 Pandemic in Seoul, Korea</a></h3>
+            <p>Xuan Li, <strong>Jaehyun Ha</strong>, Sugie Lee</p>
+            <p><cite>ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences</cite> X-4/W3-2022, 135–142<span class="pub-type"><span class="en" lang="en">Conference paper</span><span class="ko" lang="ko">학술대회 논문</span></span></p>
+          </li>
+          <li data-category="others" lang="en">
+            <h3><a href="https://doi.org/10.7922/G2377723" target="_blank" rel="noopener noreferrer">Travel Behavior in E-Commerce: Shopping, Purchasing, and Receiving</a></h3>
+            <p>Genevieve Giuliano, Jiawen Fang, Robert B. Binder, <strong>Jaehyun Ha</strong>, Andrea Holmes</p>
+            <p><cite>National Center for Sustainable Transportation</cite> NCST-USC-RR-22-37<span class="pub-type"><span class="en" lang="en">Research report</span><span class="ko" lang="ko">연구보고서</span></span></p>
+          </li>
+          <li data-category="kci" lang="ko">
+            <h3><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002856069" target="_blank" rel="noopener noreferrer">통제집단합성법을 활용한 차 없는 거리 정책의 도시 활력 증진 효과 분석</a></h3>
+            <p>하정원, <strong>하재현</strong>, 이수기</p>
+            <p><cite>지역연구</cite> 38(2), 59–72<span class="pub-type">KCI</span></p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="pub-group" data-year="2021">
+        <h2>2021</h2>
+        <ol>
+          <li data-category="ssci" lang="en">
+            <h3><a href="https://doi.org/10.1080/12265934.2021.1952890" target="_blank" rel="noopener noreferrer">Is travel behaviour an equity issue? Using GPS location data to assess the effects of income and supermarket availability on travel reduction during the COVID-19 pandemic</a></h3>
+            <p>Jody Liu, James Gross, <strong>Jaehyun Ha</strong></p>
+            <p><cite>International Journal of Urban Sciences</cite> 25(3), 366–385<span class="pub-type">SSCI</span></p>
+          </li>
+          <li data-category="ssci" lang="en">
+            <h3><a href="https://doi.org/10.1177/0739456X18787886" target="_blank" rel="noopener noreferrer">Revisiting the Relationship between Urban Form and Excess Commuting in US Metropolitan Areas</a></h3>
+            <p><strong>Jaehyun Ha</strong>, Sugie Lee, Sung Moon Kwon</p>
+            <p><cite>Journal of Planning Education and Research</cite> 41(3), 294–311<span class="pub-type">SSCI</span></p>
+          </li>
+          <li data-category="kci" lang="ko">
+            <h3><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002690857" target="_blank" rel="noopener noreferrer">서울시 생활인구의 시간대별 혼합수준에 영향을 미치는 요인 분석</a></h3>
+            <p>조월, <strong>하재현</strong>, 이수기</p>
+            <p><cite>국토계획</cite> 56(1), 22–38<span class="pub-type">KCI</span></p>
+          </li>
+          <li data-category="ssci" lang="en">
+            <h3><a href="https://doi.org/10.1016/j.jtrangeo.2020.102905" target="_blank" rel="noopener noreferrer">Spatial disparity of income-weighted accessibility in Brazilian Cities: Application of a Google Maps API</a></h3>
+            <p>Cayo Costa, <strong>Jaehyun Ha</strong>, Sugie Lee</p>
+            <p><cite>Journal of Transport Geography</cite> 90, 102905<span class="pub-type">SSCI</span></p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="pub-group" data-year="2020">
+        <h2>2020</h2>
+        <ol>
+          <li data-category="ssci" lang="en">
+            <h3><a href="https://doi.org/10.1016/j.tra.2020.07.020" target="_blank" rel="noopener noreferrer">Unraveling the impact of travel time, cost, and transit burdens on commute mode choice for different income and age groups</a></h3>
+            <p><strong>Jaehyun Ha</strong>, Sugie Lee, Joonho Ko</p>
+            <p><cite>Transportation Research Part A: Policy and Practice</cite> 141, 147–166<span class="pub-type">SSCI</span></p>
+          </li>
+          <li data-category="kci" lang="ko">
+            <h3><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002616072" target="_blank" rel="noopener noreferrer">주거환경만족도와 생활불편 민원의 연관성 분석: 서울스마트 불편신고 서비스 자료를 중심으로</a></h3>
+            <p>김선재, <strong>하재현</strong>, 이수기</p>
+            <p><cite>국토계획</cite> 55(4), 35–49<span class="pub-type">KCI</span></p>
+          </li>
+          <li data-category="others" lang="ko">
+            <h3><a href="https://www.dbpia.co.kr/journal/detail?nodeId=T15625830" target="_blank" rel="noopener noreferrer">도시공간구조가 소득수준별 통근거리에 미치는 영향에 관한 연구: 미국 대도시권 지역의 LEHD 자료를 중심으로</a></h3>
+            <p><strong>하재현</strong></p>
+            <p><cite>한양대학교 대학원</cite><span class="pub-type"><span class="en" lang="en">Doctoral dissertation</span><span class="ko" lang="ko">박사학위논문</span></span></p>
+          </li>
+          <li data-category="ssci" lang="en">
+            <h3><a href="https://doi.org/10.3390/ijerph17020421" target="_blank" rel="noopener noreferrer">Diurnal and Seasonal Variations in the Effect of Urban Environmental Factors on Air Temperature: A Consecutive Regression Analysis Approach</a></h3>
+            <p><strong>Jaehyun Ha</strong>, Yeri Choi, Sugie Lee, Kyushik Oh</p>
+            <p><cite>International Journal of Environmental Research and Public Health</cite> 17(2), 421<span class="pub-type">SSCI</span></p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="pub-group" data-year="2019">
+        <h2>2019</h2>
+        <ol>
+          <li data-category="kci" lang="ko">
+            <h3><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002541689" target="_blank" rel="noopener noreferrer">4차 산업혁명 요소 기술을 통해 대응 가능한 서울시 도시문제 및 이슈 도출: 텍스트 마이닝 분석과 델파이 조사의 적용을 중심으로</a></h3>
+            <p><strong>하재현</strong>, 기동환, 이수기, 안동욱</p>
+            <p><cite>서울도시연구</cite> 20(4), 1–21<span class="pub-type">KCI</span></p>
+          </li>
+          <li data-category="kci" lang="ko">
+            <h3><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002553829" target="_blank" rel="noopener noreferrer">서울시 도시열섬현상 지역의 물리적 환경과 인구 및 사회경제적 특성 탐색</a></h3>
+            <p>조혜민, <strong>하재현</strong>, 이수기</p>
+            <p><cite>지역연구</cite> 35(4), 61–73<span class="pub-type">KCI</span></p>
+          </li>
+          <li data-category="kci" lang="ko">
+            <h3><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002536523" target="_blank" rel="noopener noreferrer">지리가중회귀모형을 활용한 서울시 주택하위시장 도출에 관한 연구: 실시간 경로안내 API 기반 주요 고용중심지로의 접근성을 중심으로</a></h3>
+            <p>김일수, 서동민, <strong>하재현</strong>, 이수기</p>
+            <p><cite>국토계획</cite> 54(7), 114–130<span class="pub-type">KCI</span></p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="pub-group" data-year="2018">
+        <h2>2018</h2>
+        <ol>
+          <li data-category="ssci" lang="en">
+            <h3><a href="https://doi.org/10.1080/12265934.2017.1396909" target="_blank" rel="noopener noreferrer">Are perceived neighbourhood built environments associated with social capital? Evidence from the 2012 Seoul survey in South Korea</a></h3>
+            <p>Sugie Lee, Chisun Yoo, <strong>Jaehyun Ha</strong>, Jeemin Seo</p>
+            <p><cite>International Journal of Urban Sciences</cite> 22(3), 349–365<span class="pub-type">SSCI</span></p>
+          </li>
+          <li data-category="others" lang="ko">
+            <h3><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=ko&amp;user=LiXVExkAAAAJ&amp;citation_for_view=LiXVExkAAAAJ:sSrBHYA8nusC" target="_blank" rel="noopener noreferrer">상업가로의 보행량에 영향을 미치는 가로환경 특성 분석</a></h3>
+            <p><strong>하재현</strong>, 서장철, 최현정</p>
+            <p><cite><a class="issue" target="_blank" rel="noopener noreferrer" href="https://rispp.hanyang.ac.kr/journal/journal.php?code=journal&amp;idx=5203&amp;page=1&amp;ptype=view" aria-label="국토도시공간연구 2018년호 원문">국토도시공간연구</a></cite> 13(1), 64–82<span class="pub-type"><span class="en" lang="en">Journal article</span><span class="ko" lang="ko">학술지 논문</span></span></p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="pub-group" data-year="2017">
+        <h2>2017</h2>
+        <ol>
+          <li data-category="kci" lang="ko">
+            <h3><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002289166" target="_blank" rel="noopener noreferrer">대중교통 빅데이터를 활용한 도시활동 및 공간구조 변화 모니터링에 관한 연구: 서울시 스마트카드 자료의 활용과 위세중심성 지표를 중심으로</a></h3>
+            <p><strong>하재현</strong>, 이수기</p>
+            <p><cite>국토계획</cite> 52(6), 73–90<span class="pub-type">KCI</span></p>
+          </li>
+          <li data-category="kci" lang="ko">
+            <h3><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002271248" target="_blank" rel="noopener noreferrer">스마트카드 자료를 활용한 서울시 대중교통 서비스 형평성 분석: 취약계층 유형별 이동성을 중심으로</a></h3>
+            <p>이호준, <strong>하재현</strong>, 이수기</p>
+            <p><cite>지역연구</cite> 33(3), 101–113<span class="pub-type">KCI</span></p>
+          </li>
+          <li data-category="ssci" lang="en">
+            <h3><a href="https://doi.org/10.3390/su9081338" target="_blank" rel="noopener noreferrer">Association between Three-Dimensional Built Environment and Urban Air Temperature: Seasonal and Temporal Differences</a></h3>
+            <p>Cheolyeong Park, <strong>Jaehyun Ha</strong>, Sugie Lee</p>
+            <p><cite>Sustainability</cite> 9(8), 1338<span class="pub-type">SSCI</span></p>
+          </li>
+          <li data-category="ssci" lang="en">
+            <h3><a href="https://doi.org/10.3130/jaabe.16.123" target="_blank" rel="noopener noreferrer">Spatial and Temporal Effects of Built Environment on Urban Air Temperature in Seoul City, Korea: An Application of Spatial Regression Models</a></h3>
+            <p>Sugie Lee, <strong>Jaehyun Ha</strong>, Hyemin Cho</p>
+            <p><cite>Journal of Asian Architecture and Building Engineering</cite> 16(1), 123–130<span class="pub-type">SCIE</span></p>
+          </li>
+          <li data-category="others" lang="ko">
+            <h3><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=ko&amp;user=LiXVExkAAAAJ&amp;citation_for_view=LiXVExkAAAAJ:geHnlv5EZngC" target="_blank" rel="noopener noreferrer">주민참여형 커뮤니티 매핑의 효과 분석: 생활안전지도 매핑사례를 중심으로</a></h3>
+            <p><strong>하재현</strong>, 서지민</p>
+            <p><cite><a class="issue" target="_blank" rel="noopener noreferrer" href="https://rispp.hanyang.ac.kr/journal/journal.php?code=journal&amp;idx=5201&amp;page=1&amp;ptype=view" aria-label="국토도시공간연구 2017년호 원문">국토도시공간연구</a></cite> 12(1), 16–26<span class="pub-type"><span class="en" lang="en">Journal article</span><span class="ko" lang="ko">학술지 논문</span></span></p>
+          </li>
+          <li data-category="kci" lang="ko">
+            <h3><a href="https://kpaj.or.kr/_PR/view/?aidx=11350&amp;bidx=853" target="_blank" rel="noopener noreferrer">개인의 생애주기 단계에 따른 통근시간 영향요인 분석: 2010년 수도권 가구통행실태조사자료를 중심으로</a></h3>
+            <p><strong>하재현</strong>, 이수기</p>
+            <p><cite>국토계획</cite> 52(4), 135–152<span class="pub-type">KCI</span></p>
+          </li>
+          <li data-category="kci" lang="ko">
+            <h3><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002241018" target="_blank" rel="noopener noreferrer">보행자 경로안내 API정보를 활용한 대중교통 접근성 영향요인 분석: 서울시 지하철역 보행 접근성을 중심으로</a></h3>
+            <p><strong>하재현</strong>, 이수기</p>
+            <p><cite>국토계획</cite> 52(3), 155–170<span class="pub-type">KCI</span></p>
+          </li>
+          <li data-category="others" lang="en">
+            <h3><a href="https://www.cpij.or.jp/com/iac/upload/file/2017icapps/046.pdf" target="_blank" rel="noopener noreferrer">The Seasonal Effects of Built Environment on Urban Air Temperature</a></h3>
+            <p><strong>Jaehyun Ha</strong>, Sugie Lee, Yeri Choi</p>
+            <p><cite>International Conference of Asian-Pacific Planning Societies</cite> Paper 046<span class="pub-type"><span class="en" lang="en">Conference paper</span><span class="ko" lang="ko">학술대회 논문</span></span></p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="pub-group" data-year="2016">
+        <h2>2016</h2>
+        <ol>
+          <li data-category="kci" lang="ko">
+            <h3><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002170153" target="_blank" rel="noopener noreferrer">통행특성별 OD자료와 Community Detection 기법을 활용한 공간위계별 생활권 설정 연구: 2010년 수도권 가구통행실태조사자료를 중심으로</a></h3>
+            <p><strong>하재현</strong>, 이수기</p>
+            <p><cite>국토계획</cite> 51(6), 79–98<span class="pub-type">KCI</span></p>
+          </li>
+          <li data-category="kci" lang="ko">
+            <h3><a href="https://kpaj.or.kr/_PR/view/?aidx=8469&amp;bidx=640" target="_blank" rel="noopener noreferrer">API 경로안내 정보를 활용한 대중교통 서비스 취약지 분석: 서울시 고용 중심지로의 이동성을 중심으로</a></h3>
+            <p><strong>하재현</strong>, 이수기</p>
+            <p><cite>국토계획</cite> 51(5), 163–181<span class="pub-type">KCI</span></p>
+          </li>
+          <li data-category="ssci" lang="en">
+            <h3><a href="https://doi.org/10.3390/su8090895" target="_blank" rel="noopener noreferrer">Temporal Effects of Environmental Characteristics on Urban Air Temperature: The Influence of the Sky View Factor</a></h3>
+            <p><strong>Jaehyun Ha</strong>, Sugie Lee, Cheolyeong Park</p>
+            <p><cite>Sustainability</cite> 8(9), 895<span class="pub-type">SSCI</span></p>
+          </li>
+          <li data-category="kci" lang="ko">
+            <h3><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002140864" target="_blank" rel="noopener noreferrer">스마트카드 자료를 활용한 통근통행 추정과 통근네트워크 구조 분석: 가구통행실태조사자료와 비교검증을 통한 활용가능성을 중심으로</a></h3>
+            <p><strong>하재현</strong>, 이수기</p>
+            <p><cite>국토계획</cite> 51(4), 123–143<span class="pub-type">KCI</span></p>
+          </li>
+          <li data-category="others" lang="ko">
+            <h3><a href="https://www.auric.or.kr/user/rdoc/DocRdoc.aspx?dn=337357&amp;returnVal=RD_R" target="_blank" rel="noopener noreferrer">서울시 상업가로의 보행량에 영향을 미치는 가로환경특성 분석: 가로입면의 시각적 복잡도를 중심으로</a></h3>
+            <p>이수기, <strong>하재현</strong>, 서장철, 최현정</p>
+            <p><cite>한국도시설계학회 춘계학술발표대회 논문집</cite> 262–278<span class="pub-type"><span class="en" lang="en">Conference paper</span><span class="ko" lang="ko">학술대회 논문</span></span></p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="pub-group" data-year="2015">
+        <h2>2015</h2>
+        <ol>
+          <li data-category="others" lang="ko">
+            <h3><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE07101530" target="_blank" rel="noopener noreferrer">도시열섬현상과 사회적 취약계층의 공간적 분포 특성분석</a></h3>
+            <p>조혜민, <strong>하재현</strong>, 이수기</p>
+            <p><cite>한국도시행정학회 학술발표대회 논문집</cite> 129–148<span class="pub-type"><span class="en" lang="en">Conference paper</span><span class="ko" lang="ko">학술대회 논문</span></span></p>
+          </li>
+          <li data-category="others" lang="ko">
+            <h3><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE07101534" target="_blank" rel="noopener noreferrer">도시의 물리적 환경이 시간대별 대기온도에 미치는 영향 분석: 천공개폐율을 중심으로</a></h3>
+            <p><strong>하재현</strong>, 이수기, 박철영</p>
+            <p><cite>한국도시행정학회 학술발표대회 논문집</cite> 217–248<span class="pub-type"><span class="en" lang="en">Conference paper</span><span class="ko" lang="ko">학술대회 논문</span></span></p>
+          </li>
+          <li data-category="kci" lang="ko">
+            <h3><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002026002" target="_blank" rel="noopener noreferrer">수도권 1기 신도시 통근통행특성과 공간구조의 변화(1996~2010): 자족성과 중심성 분석을 중심으로</a></h3>
+            <p>이수기, 주미진, <strong>하재현</strong></p>
+            <p><cite>국토계획</cite> 50(5), 5–23<span class="pub-type">KCI</span></p>
+          </li>
+          <li data-category="others" lang="ko">
+            <h3><a href="https://www.auric.or.kr/User/Rdoc/DocRdoc.aspx?dn=326093&amp;returnVal=RD_R" target="_blank" rel="noopener noreferrer">주민참여형 커뮤니티 매핑 활동 효과분석: 생활안전지도 매핑사례를 중심으로</a></h3>
+            <p>임완수, 이수기, 정지범, 박소순, <strong>하재현</strong>, 서지민, 김인아</p>
+            <p><cite>한국도시설계학회 춘계학술발표대회 논문집</cite> 291–296<span class="pub-type"><span class="en" lang="en">Conference paper</span><span class="ko" lang="ko">학술대회 논문</span></span></p>
+          </li>
+          <li data-category="others" lang="ko">
+            <h3><a href="https://hanyang.scholarworks.kr/item/a946753c-1b36-448f-b8ec-afdfc0f60742" target="_blank" rel="noopener noreferrer">텍스트마이닝 기법과 키워드 네트워크 분석을 활용한 국토도시계획 분야 연구동향 분석: 한국의 국토계획과 미국의 JAPA를 중심으로(1998~2014)</a></h3>
+            <p><strong>하재현</strong>, 이수기</p>
+            <p><cite><a class="issue" target="_blank" rel="noopener noreferrer" href="https://rispp.hanyang.ac.kr/journal/journal.php?code=journal&amp;idx=5173&amp;page=1&amp;ptype=view" aria-label="국토도시공간연구 2015년호 원문">국토도시공간연구</a></cite> 10(1), 12–24<span class="pub-type"><span class="en" lang="en">Journal article</span><span class="ko" lang="ko">학술지 논문</span></span></p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="pub-end">
+        <button type="button" id="back-to-top"><span class="en">Back to top</span><span class="ko">맨 위로</span></button>
+      </div>
+    </section>
     <section role="tabpanel" id="panel-project" aria-labelledby="tab-project" tabindex="0" hidden></section>
     <section role="tabpanel" id="panel-conference" aria-labelledby="tab-conference" tabindex="0" hidden></section>
     <section role="tabpanel" id="panel-service" aria-labelledby="tab-service" tabindex="0" hidden></section>
@@ -176,10 +619,64 @@
       return (lang === 'ko' ? '#ko/' : '#') + section;
     }
 
+    const filters = [...document.querySelectorAll('[data-filter]')];
+    const yearPicker = document.getElementById('pub-year');
+    const yearGroups = [...document.querySelectorAll('.pub-group')];
+    const publication = document.getElementById('panel-publication');
+
+    function renderList(lang, category, year) {
+      if (!filters.some(link => link.dataset.filter === category)) category = 'all';
+      const allowed = new Set(['all']);
+      for (const group of yearGroups) {
+        let matches = 0;
+        for (const item of group.querySelectorAll('li')) {
+          item.hidden = category !== 'all' && item.dataset.category !== category;
+          if (!item.hidden) matches++;
+        }
+        if (matches) allowed.add(group.dataset.year);
+      }
+      if (!allowed.has(year)) year = 'all';
+      for (const group of yearGroups) {
+        group.hidden = !allowed.has(group.dataset.year) || (year !== 'all' && group.dataset.year !== year);
+      }
+      const allYears = lang === 'ko' ? '전체 연도' : 'All years';
+      yearPicker.setAttribute('aria-label', lang === 'ko' ? '발행 연도' : 'Publication year');
+      yearPicker.replaceChildren(...[...allowed].map(value => new Option(value === 'all' ? allYears : value, value)));
+      yearPicker.value = year;
+      const base = route('publication', lang);
+      for (const link of filters) {
+        const filter = link.dataset.filter;
+        link.href = base + (filter === 'all' ? '' : '/' + filter);
+        if (category === filter) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+    }
+
+    function filterList(hash) {
+      const scrolled = publication.getBoundingClientRect().top < 0;
+      navigate(hash);
+      if (scrolled) window.scrollTo(0, 0);
+    }
+
+    filters.forEach(link => link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      filterList(link.hash);
+    }));
+    yearPicker.addEventListener('change', () => {
+      const active = filters.find(link => link.hasAttribute('aria-current'));
+      const suffix = (active.dataset.filter === 'all' ? '/all/' : '/') + yearPicker.value;
+      filterList(active.hash + (yearPicker.value === 'all' ? '' : suffix));
+    });
+    document.getElementById('back-to-top').addEventListener('click', () => {
+      window.scrollTo(0, 0);
+      document.getElementById('tab-publication').focus({ preventScroll: true });
+    });
+
     function render() {
       const hash = location.hash.slice(1);
       const lang = hash === 'ko' || hash.startsWith('ko/') ? 'ko' : 'en';
-      const section = hash.replace(/^ko\//, '');
+      const [section, category, year] = hash.replace(/^ko\//, '').split('/');
       const active = tabs.find(tab => sectionOf(tab) === section) || tabs[0];
       document.documentElement.lang = lang;
       const name = lang === 'ko' ? '하재현 · Jaehyun Ha | 중앙대학교' : 'Jaehyun Ha · 하재현 | Chung-Ang University';
@@ -192,6 +689,7 @@
         tab.href = route(sectionOf(tab), lang);
         document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
       }
+      if (section === 'publication') renderList(lang, category, year);
       languages.forEach(button => button.setAttribute('aria-pressed', button.lang === lang));
     }
 
@@ -221,7 +719,11 @@
     });
     languages.forEach(button => button.addEventListener('click', () => {
       const active = tabs.find(tab => tab.getAttribute('aria-selected') === 'true');
-      if (document.documentElement.lang !== button.lang) navigate(route(sectionOf(active), button.lang));
+      if (document.documentElement.lang === button.lang) return;
+      const section = sectionOf(active);
+      const suffix = section === 'publication' ? location.hash.split('publication')[1] : '';
+      navigate(route(section, button.lang) + suffix);
+      if (section === 'publication') window.scrollTo(0, 0);
     }));
     window.addEventListener('hashchange', render);
     window.addEventListener('popstate', render);
