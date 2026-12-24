@@ -20,7 +20,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0 auto;
-      width: min(88%, 900px);
+      width: min(91%, 1060px);
       min-height: 100vh;
       min-height: 100svh;
       display: flex;
@@ -74,7 +74,7 @@
     .affiliation, .bio { font-size: 18px; color: var(--text); }
     .affiliation { margin-top: 28px; line-height: 1.6; }
     .affiliation strong { font-weight: 600; color: var(--ink); }
-    .bio { margin-top: 28px; max-width: 640px; line-height: 1.72; text-wrap: pretty; }
+    .bio { margin-top: 28px; max-width: 740px; line-height: 1.72; text-wrap: pretty; }
     .contact { margin-top: 26px; gap: 8px 28px; flex-wrap: wrap; }
     .contact a {
       color: var(--accent);
@@ -95,19 +95,18 @@
     .ko { word-break: keep-all; }
     .ko h1 { font: 600 clamp(44px, 4vw, 56px)/1.2 "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
     .ko h1 span { font: normal 25px/1.2 Georgia, serif; }
-    .ko .bio { max-width: 565px; line-height: 1.9; }
+    .ko .bio { max-width: 670px; line-height: 1.9; }
 
     @media (max-width: 760px) {
-      body { width: 91%; }
       header { padding-top: 10px; }
       nav { gap: 22px; }
       [role="tab"] { font-size: 15px; min-height: 60px; }
       .languages { gap: 10px; font-size: 13px; }
     }
     @media (max-width: 650px) {
-      body { width: min(90%, 510px); position: relative; }
+      body { width: 92%; position: relative; }
       nav { width: 100%; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
-      [role="tab"] { font-size: clamp(12px, 3.5vw, 15px); letter-spacing: -.015em; min-height: 54px; }
+      [role="tab"] { font-size: clamp(12px, 3.35vw, 15px); letter-spacing: -.015em; min-height: 54px; }
       .languages { position: absolute; bottom: 9px; right: 0; }
       .location { display: none; }
       main { padding-block: clamp(48px, 9vh, 88px) 60px; }
@@ -119,6 +118,47 @@
       .affiliation { text-wrap: balance; }
       .contact { margin-top: 18px; column-gap: 21px; font-size: 15px; }
       footer { padding-block: 20px; min-height: 60px; font-size: 12px; }
+    }
+
+    @media (max-width: 349px) {
+      nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 6px; }
+      [role="tab"] { justify-self: center; min-height: 44px; font-size: 14px; }
+    }
+
+    /* Home */
+    #panel-home .affiliation { margin-top: 18px; text-wrap: balance; }
+    .recent { margin-top: clamp(48px, 8vh, 80px); }
+    .recent-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .recent-heading h2 {
+      font: normal clamp(24px, 2.5vw, 30px)/1.2 Georgia, "Times New Roman", serif;
+      letter-spacing: -.025em;
+      margin: 0;
+    }
+    .recent-heading h2.ko { font: 600 22px/1.3 "Malgun Gothic", sans-serif; }
+    .recent-heading a { font-size: 14px; color: var(--accent); }
+    .recent a { text-decoration: none; }
+    .recent a:hover, .recent a:focus-visible {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+    #recent-list { list-style: none; margin: 0; padding: 0; }
+    #recent-list li { margin-top: 22px; }
+    #recent-list a { font-size: 17px; font-weight: 600; line-height: 1.45; text-wrap: pretty; }
+    #recent-list p { margin-top: 4px; font-size: 15px; color: var(--muted); line-height: 1.5; }
+    @media (max-width: 650px) {
+      #panel-home .affiliation { margin-top: 14px; }
+      #recent-list a { font-size: 16px; }
+      #recent-list p { font-size: 14px; }
     }
 
     /* Publication */
@@ -229,7 +269,8 @@
 <body>
   <header>
     <nav role="tablist" aria-label="Sections" lang="en">
-      <a role="tab" id="tab-people" href="#people" aria-controls="panel-people" aria-selected="true">People</a>
+      <a role="tab" id="tab-home" href="#home" aria-controls="panel-home" aria-selected="true">Home</a>
+      <a role="tab" id="tab-people" href="#people" aria-controls="panel-people" aria-selected="false" tabindex="-1">People</a>
       <a role="tab" id="tab-publication" href="#publication" aria-controls="panel-publication" aria-selected="false" tabindex="-1">Publication</a>
       <a role="tab" id="tab-project" href="#project" aria-controls="panel-project" aria-selected="false" tabindex="-1">Project</a>
       <a role="tab" id="tab-conference" href="#conference" aria-controls="panel-conference" aria-selected="false" tabindex="-1">Conference</a>
@@ -241,7 +282,26 @@
     </div>
   </header>
   <main>
-    <section role="tabpanel" id="panel-people" aria-labelledby="tab-people" tabindex="0">
+    <section role="tabpanel" id="panel-home" aria-labelledby="tab-home" tabindex="0">
+      <div class="en" lang="en">
+        <h1>Jaehyun Ha <span lang="ko">하재현</span></h1>
+        <p class="affiliation">Department of Urban Planning and Real Estate, Chung-Ang University</p>
+      </div>
+      <div class="ko" lang="ko">
+        <h1>하재현 <span lang="en">Jaehyun Ha</span></h1>
+        <p class="affiliation">중앙대학교 도시계획부동산학과</p>
+      </div>
+      <div class="recent">
+        <div class="recent-heading">
+          <h2 class="en">Recent publications</h2>
+          <h2 class="ko">최근 논문</h2>
+          <a id="all-publications" href="#publication"><span class="en">View all</span><span class="ko">전체 보기</span></a>
+        </div>
+        <ol id="recent-list"></ol>
+      </div>
+    </section>
+
+    <section role="tabpanel" id="panel-people" aria-labelledby="tab-people" tabindex="0" hidden>
       <div class="en" lang="en">
         <h1>Jaehyun Ha <span lang="ko">하재현</span></h1>
         <p class="affiliation"><strong>Assistant Professor</strong><br>
@@ -266,10 +326,10 @@
         <select id="pub-year" aria-label="Publication year"><option value="all">All years</option></select>
       </div>
       <div class="pub-categories" role="group" aria-label="Publication type / 유형">
-        <a href="#publication" data-filter="all" aria-current="true"><span class="en">All</span><span class="ko">전체</span> <small>49</small></a>
+        <a href="#publication" data-filter="all" aria-current="true"><span class="en">All</span><span class="ko">전체</span> <small>43</small></a>
         <a href="#publication/ssci" data-filter="ssci">SSCI · SCIE <small>22</small></a>
         <a href="#publication/kci" data-filter="kci">KCI <small>14</small></a>
-        <a href="#publication/others" data-filter="others"><span class="en">Others</span><span class="ko">기타</span> <small>13</small></a>
+        <a href="#publication/others" data-filter="others"><span class="en">Others</span><span class="ko">기타</span> <small>7</small></a>
       </div>
 
       <div class="pub-group" data-year="2027">
@@ -379,11 +439,6 @@
             <h3><a href="https://doi.org/10.1016/j.cities.2022.103892" target="_blank" rel="noopener noreferrer">Do the determinants of COVID-19 transmission differ by epidemic wave? Evidence from U.S. counties</a></h3>
             <p><strong>Jaehyun Ha</strong>, Sugie Lee</p>
             <p><cite>Cities</cite> 131, 103892<span class="pub-type">SSCI</span></p>
-          </li>
-          <li data-category="others" lang="en">
-            <h3><a href="https://doi.org/10.5194/isprs-annals-X-4-W3-2022-135-2022" target="_blank" rel="noopener noreferrer">Mobility Resilience of Commute Trips During the COVID-19 Pandemic in Seoul, Korea</a></h3>
-            <p>Xuan Li, <strong>Jaehyun Ha</strong>, Sugie Lee</p>
-            <p><cite>ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences</cite> X-4/W3-2022, 135–142<span class="pub-type"><span class="en" lang="en">Conference paper</span><span class="ko" lang="ko">학술대회 논문</span></span></p>
           </li>
           <li data-category="others" lang="en">
             <h3><a href="https://doi.org/10.7922/G2377723" target="_blank" rel="noopener noreferrer">Travel Behavior in E-Commerce: Shopping, Purchasing, and Receiving</a></h3>
@@ -525,11 +580,6 @@
             <p><strong>하재현</strong>, 이수기</p>
             <p><cite>국토계획</cite> 52(3), 155–170<span class="pub-type">KCI</span></p>
           </li>
-          <li data-category="others" lang="en">
-            <h3><a href="https://www.cpij.or.jp/com/iac/upload/file/2017icapps/046.pdf" target="_blank" rel="noopener noreferrer">The Seasonal Effects of Built Environment on Urban Air Temperature</a></h3>
-            <p><strong>Jaehyun Ha</strong>, Sugie Lee, Yeri Choi</p>
-            <p><cite>International Conference of Asian-Pacific Planning Societies</cite> Paper 046<span class="pub-type"><span class="en" lang="en">Conference paper</span><span class="ko" lang="ko">학술대회 논문</span></span></p>
-          </li>
         </ol>
       </div>
 
@@ -556,36 +606,16 @@
             <p><strong>하재현</strong>, 이수기</p>
             <p><cite>국토계획</cite> 51(4), 123–143<span class="pub-type">KCI</span></p>
           </li>
-          <li data-category="others" lang="ko">
-            <h3><a href="https://www.auric.or.kr/user/rdoc/DocRdoc.aspx?dn=337357&amp;returnVal=RD_R" target="_blank" rel="noopener noreferrer">서울시 상업가로의 보행량에 영향을 미치는 가로환경특성 분석: 가로입면의 시각적 복잡도를 중심으로</a></h3>
-            <p>이수기, <strong>하재현</strong>, 서장철, 최현정</p>
-            <p><cite>한국도시설계학회 춘계학술발표대회 논문집</cite> 262–278<span class="pub-type"><span class="en" lang="en">Conference paper</span><span class="ko" lang="ko">학술대회 논문</span></span></p>
-          </li>
         </ol>
       </div>
 
       <div class="pub-group" data-year="2015">
         <h2>2015</h2>
         <ol>
-          <li data-category="others" lang="ko">
-            <h3><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE07101530" target="_blank" rel="noopener noreferrer">도시열섬현상과 사회적 취약계층의 공간적 분포 특성분석</a></h3>
-            <p>조혜민, <strong>하재현</strong>, 이수기</p>
-            <p><cite>한국도시행정학회 학술발표대회 논문집</cite> 129–148<span class="pub-type"><span class="en" lang="en">Conference paper</span><span class="ko" lang="ko">학술대회 논문</span></span></p>
-          </li>
-          <li data-category="others" lang="ko">
-            <h3><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE07101534" target="_blank" rel="noopener noreferrer">도시의 물리적 환경이 시간대별 대기온도에 미치는 영향 분석: 천공개폐율을 중심으로</a></h3>
-            <p><strong>하재현</strong>, 이수기, 박철영</p>
-            <p><cite>한국도시행정학회 학술발표대회 논문집</cite> 217–248<span class="pub-type"><span class="en" lang="en">Conference paper</span><span class="ko" lang="ko">학술대회 논문</span></span></p>
-          </li>
           <li data-category="kci" lang="ko">
             <h3><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002026002" target="_blank" rel="noopener noreferrer">수도권 1기 신도시 통근통행특성과 공간구조의 변화(1996~2010): 자족성과 중심성 분석을 중심으로</a></h3>
             <p>이수기, 주미진, <strong>하재현</strong></p>
             <p><cite>국토계획</cite> 50(5), 5–23<span class="pub-type">KCI</span></p>
-          </li>
-          <li data-category="others" lang="ko">
-            <h3><a href="https://www.auric.or.kr/User/Rdoc/DocRdoc.aspx?dn=326093&amp;returnVal=RD_R" target="_blank" rel="noopener noreferrer">주민참여형 커뮤니티 매핑 활동 효과분석: 생활안전지도 매핑사례를 중심으로</a></h3>
-            <p>임완수, 이수기, 정지범, 박소순, <strong>하재현</strong>, 서지민, 김인아</p>
-            <p><cite>한국도시설계학회 춘계학술발표대회 논문집</cite> 291–296<span class="pub-type"><span class="en" lang="en">Conference paper</span><span class="ko" lang="ko">학술대회 논문</span></span></p>
           </li>
           <li data-category="others" lang="ko">
             <h3><a href="https://hanyang.scholarworks.kr/item/a946753c-1b36-448f-b8ec-afdfc0f60742" target="_blank" rel="noopener noreferrer">텍스트마이닝 기법과 키워드 네트워크 분석을 활용한 국토도시계획 분야 연구동향 분석: 한국의 국토계획과 미국의 JAPA를 중심으로(1998~2014)</a></h3>
@@ -613,9 +643,9 @@
     const languages = document.querySelectorAll('.languages button');
     const sectionOf = tab => tab.id.slice(4);
 
-    // Preserve the original home links (including #ko) and make each tab shareable.
+    // Each tab has a shareable link. The root and #ko open Home.
     function route(section, lang) {
-      if (section === 'people') return lang === 'ko' ? '#ko' : '#people';
+      if (section === 'home' && lang === 'ko') return '#ko';
       return (lang === 'ko' ? '#ko/' : '#') + section;
     }
 
@@ -689,6 +719,7 @@
         tab.href = route(sectionOf(tab), lang);
         document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
       }
+      document.getElementById('all-publications').href = route('publication', lang);
       if (section === 'publication') renderList(lang, category, year);
       languages.forEach(button => button.setAttribute('aria-pressed', button.lang === lang));
     }
@@ -725,10 +756,32 @@
       navigate(route(section, button.lang) + suffix);
       if (section === 'publication') window.scrollTo(0, 0);
     }));
+    document.getElementById('all-publications').addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      navigate(event.currentTarget.hash);
+      window.scrollTo(0, 0);
+      document.getElementById('tab-publication').focus({ preventScroll: true });
+    });
     window.addEventListener('hashchange', render);
     window.addEventListener('popstate', render);
     document.getElementById('year').textContent = new Date().getFullYear();
     render();
+  </script>
+  <script>
+    // Use the publication list as the sole source for the three latest titles.
+    const recent = document.getElementById('recent-list');
+    const entries = document.querySelectorAll('.pub-group li');
+    for (const entry of [...entries].slice(0, 3)) {
+      const row = document.createElement('li');
+      row.lang = entry.lang;
+      const details = document.createElement('p');
+      const journal = document.createElement('cite');
+      journal.textContent = entry.querySelector('cite').textContent;
+      details.append(journal, ' · ' + entry.closest('.pub-group').dataset.year);
+      row.append(entry.querySelector('h3 a').cloneNode(true), details);
+      recent.append(row);
+    }
   </script>
 </body>
 </html>
