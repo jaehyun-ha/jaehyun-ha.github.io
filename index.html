@@ -5,229 +5,228 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jaehyun Ha · 하재현 | Chung-Ang University</title>
   <meta name="description" content="Jaehyun Ha is an assistant professor of urban planning and real estate at Chung-Ang University in Seoul. His research focuses on transportation, accessibility and the urban environment.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23faf9f5'/%3E%3Cpath fill='none' stroke='%23183786' stroke-width='5' d='M5 29a6 6 0 0 0 12 0V11M26 11v24m0-12h12m0-12v24'/%3E%3Ccircle cx='44' cy='33' r='2.5' fill='%23e84919'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:,">
   <style>
     :root {
-      --paper: #faf9f5;
-      --ink: #142849;
-      --blue: #1747a4;
-      --muted: #526176;
-      --line: #ccd2d9;
+      --ink: #191e26;
+      --text: #383f49;
+      --muted: #646d79;
+      --line: #e3e6ea;
+      --accent: #204e84;
       font-family: "Segoe UI", Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      background: var(--paper);
       color: var(--ink);
+      background: white;
     }
     * { box-sizing: border-box; }
     body {
-      width: min(88%, 1180px);
+      margin: 0 auto;
+      width: min(88%, 900px);
       min-height: 100vh;
       min-height: 100svh;
-      margin: 0 auto;
       display: flex;
       flex-direction: column;
     }
     h1, p { margin: 0; }
-    a, button {
-      color: inherit;
-      font: inherit;
-      cursor: pointer;
-      text-underline-offset: .28em;
-    }
-    a { text-decoration: none; }
-    a:hover, button:hover { color: var(--blue); text-decoration: underline; }
-    :focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
-    header, nav, footer, .languages, .location, .name, a {
+    a, button { font: inherit; color: inherit; cursor: pointer; }
+    button { border: 0; padding: 0; background: transparent; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    header, nav, .languages, .contact, footer { display: flex; align-items: center; }
+    header, footer { justify-content: space-between; }
+    header { border-bottom: 1px solid var(--line); padding-top: 20px; }
+    nav { gap: clamp(24px, 3.2vw, 42px); }
+    [role="tab"] {
       display: flex;
       align-items: center;
-    }
-    header, footer { justify-content: space-between; }
-    header {
-      min-height: clamp(78px, 12vh, 108px);
-      border-bottom: 1px solid var(--line);
-    }
-    .mark { width: 55px; color: var(--blue); }
-    nav { gap: clamp(20px, 2.5vw, 38px); font-size: 15px; font-weight: 500; }
-    nav a { gap: 6px; min-height: 44px; }
-    .arrow { width: .85em; height: .85em; color: var(--blue); }
-    .languages { gap: .8rem; font-size: 14px; }
-    .languages::before {
-      content: "";
-      height: 18px;
-      margin-right: .8rem;
-      border-left: 1px solid var(--line);
-    }
-    button {
-      background: none;
-      border: none;
-      color: var(--muted);
-      padding: 12px 2px;
-    }
-    button[aria-pressed="true"] {
-      color: var(--blue);
-      font-weight: 700;
-      text-decoration: underline;
-      text-decoration-thickness: 2px;
-      text-underline-offset: 5px;
-    }
-    main {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 45fr 50fr;
-      gap: 5%;
-      align-items: center;
-      padding-block: clamp(54px, 9vh, 110px);
-    }
-    .name { gap: 5px clamp(12px, 1.5vw, 24px); align-items: baseline; flex-wrap: wrap; white-space: nowrap; }
-    h1 {
-      font: 400 clamp(46px, 6.15vw, 86px)/1.1 Georgia, "Times New Roman", serif;
-      letter-spacing: -.055em;
-    }
-    .alternate { font-size: clamp(19px, 1.7vw, 25px); color: var(--blue); }
-    .role { margin: 25px 0 3px; color: var(--blue); font-size: 20px; font-weight: 600; }
-    .affiliation { font-size: clamp(16px, 1.37vw, 19px); line-height: 1.55; }
-    .research {
-      margin-top: 26px;
-      max-width: 46ch;
-      color: #36465c;
-      font-size: clamp(17px, 1.3vw, 18.5px);
-      line-height: 1.64;
-      text-wrap: pretty;
-    }
-    .email {
-      margin-top: 24px;
-      gap: 10px;
-      min-height: 42px;
-      width: fit-content;
-      color: var(--blue);
-      font-size: 17px;
+      position: relative;
+      min-height: 68px;
+      font-size: 16px;
       font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
     }
-    .email svg { width: 20px; }
-    img { width: 100%; height: auto; display: block; }
+    [role="tab"]:hover, [role="tab"][aria-selected="true"] { color: var(--ink); }
+    [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      background: currentColor;
+    }
+    .languages { gap: 12px; font-size: 14px; color: var(--muted); }
+    .languages button { padding: 12px 1px; }
+    .languages button:hover { text-decoration: underline; text-underline-offset: 4px; }
+    [aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+    main { flex: 1; padding: clamp(68px, 11vh, 125px) 0 72px; }
+    [role="tabpanel"] { min-height: 12rem; }
+    h1 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 20px;
+      font: normal clamp(54px, 5.25vw, 72px)/1.12 Georgia, "Times New Roman", serif;
+      letter-spacing: -.045em;
+    }
+    h1 span {
+      font: 400 21px/1.35 "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      letter-spacing: -.02em;
+      color: var(--muted);
+    }
+    .affiliation, .bio { font-size: 18px; color: var(--text); }
+    .affiliation { margin-top: 28px; line-height: 1.6; }
+    .affiliation strong { font-weight: 600; color: var(--ink); }
+    .bio { margin-top: 28px; max-width: 640px; line-height: 1.72; text-wrap: pretty; }
+    .contact { margin-top: 26px; gap: 8px 28px; flex-wrap: wrap; }
+    .contact a {
+      color: var(--accent);
+      padding-block: 9px;
+      text-decoration: underline;
+      text-decoration-color: #b7c5d5;
+      text-underline-offset: 5px;
+      text-decoration-thickness: 1px;
+    }
+    .contact a:hover { text-decoration-color: currentColor; }
     footer {
       border-top: 1px solid var(--line);
-      padding-block: 25px 30px;
+      padding: 22px 0 26px;
+      font-size: 13px;
       color: var(--muted);
-      font-size: 14px;
     }
-    .location { gap: 6px; }
     html:lang(en) .ko, html:lang(ko) .en { display: none; }
-    html:lang(ko) .profile { word-break: keep-all; }
-    html:lang(ko) h1 { font: 600 clamp(48px, 5.1vw, 72px)/1.2 "Malgun Gothic", sans-serif; }
-    html:lang(ko) .alternate { font-family: Georgia, serif; font-size: 26px; }
-    html:lang(ko) .research { line-height: 1.85; max-width: 26em; }
-    @media (max-width: 920px) {
-      body { width: 90%; }
-      main { grid-template-columns: 1fr 1fr; gap: 4%; }
-      .role { font-size: 18px; }
-      .research { margin-top: 20px; }
-      .email { margin-top: 16px; }
-    }
+    .ko { word-break: keep-all; }
+    .ko h1 { font: 600 clamp(44px, 4vw, 56px)/1.2 "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+    .ko h1 span { font: normal 25px/1.2 Georgia, serif; }
+    .ko .bio { max-width: 565px; line-height: 1.9; }
+
     @media (max-width: 760px) {
-      body { width: min(88%, 540px); }
-      header { min-height: 75px; }
-      .mark { width: 42px; }
-      nav { font-size: 14px; gap: 18px; }
-      .languages { gap: 9px; font-size: 13px; }
-      .languages::before { margin-right: 7px; }
-      main { grid-template-columns: 100%; gap: 30px; padding-block: 44px; align-content: center; }
-      h1 { font-size: clamp(36px, 12.7vw, 70px); }
-      .alternate { font-size: clamp(16px, 4.7vw, 22px); }
-      html:lang(ko) h1 { font-size: clamp(36px, 12vw, 58px); }
-      html:lang(ko) .alternate { font-size: clamp(20px, 6.2vw, 26px); }
-      .role { margin-top: 20px; }
-      .research { max-width: none; font-size: 16px; }
+      body { width: 91%; }
+      header { padding-top: 10px; }
+      nav { gap: 22px; }
+      [role="tab"] { font-size: 15px; min-height: 60px; }
+      .languages { gap: 10px; font-size: 13px; }
+    }
+    @media (max-width: 650px) {
+      body { width: min(90%, 510px); position: relative; }
+      nav { width: 100%; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
+      [role="tab"] { font-size: clamp(12px, 3.5vw, 15px); letter-spacing: -.015em; min-height: 54px; }
+      .languages { position: absolute; bottom: 9px; right: 0; }
+      .location { display: none; }
+      main { padding-block: clamp(48px, 9vh, 88px) 60px; }
+      h1 { font-size: clamp(38px, 11.5vw, 54px); gap: 5px 13px; }
+      h1 span { font-size: 17px; }
+      .ko h1 { font-size: 39px; }
+      .ko h1 span { font-size: 21px; }
+      .affiliation, .bio { margin-top: 22px; font-size: 16px; }
       .affiliation { text-wrap: balance; }
-      .email { font-size: 16px; }
-      footer { font-size: 13px; padding-block: 22px; }
-    }
-    @media (max-width: 440px) {
-      .mark { width: 36px; }
-      nav { font-size: 13px; gap: 12px; }
-      nav a { gap: 3px; }
-      .languages { gap: 6px; }
-      .languages::before { margin-right: 3px; }
-      main { padding-block: 38px; gap: 24px; }
-    }
-    @media (max-width: 376px) {
-      .arrow, .languages::before { display: none; }
-      nav, .languages { font-size: 12px; }
-      footer { font-size: 12px; }
+      .contact { margin-top: 18px; column-gap: 21px; font-size: 15px; }
+      footer { padding-block: 20px; min-height: 60px; font-size: 12px; }
     }
   </style>
 </head>
 <body>
   <header>
-    <svg class="mark" viewBox="0 0 60 36" aria-hidden="true">
-      <path d="M4 21a8 8 0 0 0 16 0V4M30 4v26m0-14h16M46 4v26" fill="none" stroke="currentColor" stroke-width="6"/>
-      <circle cx="56" cy="27" r="3.6" fill="#e54e21"/>
-    </svg>
-    <nav aria-label="Profiles and language">
-      <a href="https://scholar.google.com/citations?user=LiXVExkAAAAJ">Google Scholar
-        <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
-      </a>
-      <a href="https://github.com/jaehyun-ha">GitHub
-        <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
-      </a>
-      <div class="languages" role="group" aria-label="Language / 언어">
-        <button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button>
-        <button type="button" lang="ko" aria-pressed="false">한국어</button>
-      </div>
+    <nav role="tablist" aria-label="Sections" lang="en">
+      <a role="tab" id="tab-people" href="#people" aria-controls="panel-people" aria-selected="true">People</a>
+      <a role="tab" id="tab-publication" href="#publication" aria-controls="panel-publication" aria-selected="false" tabindex="-1">Publication</a>
+      <a role="tab" id="tab-project" href="#project" aria-controls="panel-project" aria-selected="false" tabindex="-1">Project</a>
+      <a role="tab" id="tab-conference" href="#conference" aria-controls="panel-conference" aria-selected="false" tabindex="-1">Conference</a>
+      <a role="tab" id="tab-service" href="#service" aria-controls="panel-service" aria-selected="false" tabindex="-1">Service</a>
     </nav>
+    <div class="languages" role="group" aria-label="Language / 언어">
+      <button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <button type="button" lang="ko" aria-pressed="false">한국어</button>
+    </div>
   </header>
-
   <main>
-    <div class="profile">
+    <section role="tabpanel" id="panel-people" aria-labelledby="tab-people" tabindex="0">
       <div class="en" lang="en">
-        <div class="name"><h1>Jaehyun Ha</h1><span class="alternate" lang="ko">하재현</span></div>
-        <p class="role">Assistant Professor</p>
-        <p class="affiliation">Department of Urban Planning and Real Estate<br>Chung-Ang University</p>
-        <p class="research">I study how transportation networks shape access to jobs and everyday services. I use spatial data to examine how people travel and how flooding disrupts those trips.</p>
+        <h1>Jaehyun Ha <span lang="ko">하재현</span></h1>
+        <p class="affiliation"><strong>Assistant Professor</strong><br>
+          Department of Urban Planning and Real Estate<br>Chung-Ang University</p>
+        <p class="bio">I study how transportation networks shape access to jobs and everyday services. I use spatial data to examine how people travel and how flooding disrupts those trips.</p>
       </div>
       <div class="ko" lang="ko">
-        <div class="name"><h1>하재현</h1><span class="alternate" lang="en">Jaehyun Ha</span></div>
-        <p class="role">조교수</p>
-        <p class="affiliation">중앙대학교 도시계획부동산학과</p>
-        <p class="research">교통망이 일자리와 생활서비스 접근성에 미치는 영향을 연구합니다. 공간데이터를 활용해 사람들의 일상적인 이동과 침수로 인한 통행 변화를 분석합니다.</p>
+        <h1>하재현 <span lang="en">Jaehyun Ha</span></h1>
+        <p class="affiliation"><strong>조교수</strong><br>중앙대학교 도시계획부동산학과</p>
+        <p class="bio">교통망이 일자리와 생활서비스 접근성에 미치는 영향을 연구합니다. 공간데이터를 활용해 사람들의 일상적인 이동과 침수로 인한 통행 변화를 분석합니다.</p>
       </div>
-      <a class="email" href="mailto:jaehyunha@cau.ac.kr">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/>
-        </svg>
-        jaehyunha@cau.ac.kr
-      </a>
-    </div>
-    <img src="seoul.webp" alt="A train crossing the Han River beneath N Seoul Tower" width="1448" height="1086">
-  </main>
+      <div class="contact">
+        <a href="mailto:jaehyunha@cau.ac.kr">jaehyunha@cau.ac.kr</a>
+        <a href="https://scholar.google.com/citations?user=LiXVExkAAAAJ" lang="en">Google Scholar</a>
+      </div>
+    </section>
 
+    <section role="tabpanel" id="panel-publication" aria-labelledby="tab-publication" tabindex="0" hidden></section>
+    <section role="tabpanel" id="panel-project" aria-labelledby="tab-project" tabindex="0" hidden></section>
+    <section role="tabpanel" id="panel-conference" aria-labelledby="tab-conference" tabindex="0" hidden></section>
+    <section role="tabpanel" id="panel-service" aria-labelledby="tab-service" tabindex="0" hidden></section>
+  </main>
   <footer>
     <span>© <span id="year">2026</span> Jaehyun Ha</span>
-    <span class="location">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
-      </svg>
-      <span class="en">Seoul, South Korea</span><span class="ko">대한민국 서울</span>
-    </span>
+    <span class="location"><span class="en">Seoul, South Korea</span><span class="ko">대한민국 서울</span></span>
   </footer>
 
   <script>
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
     const languages = document.querySelectorAll('.languages button');
-    function showLanguage() {
-      const korean = location.hash === '#ko';
-      document.documentElement.lang = korean ? 'ko' : 'en';
-      document.title = korean ? '하재현 · Jaehyun Ha | 중앙대학교' : 'Jaehyun Ha · 하재현 | Chung-Ang University';
-      document.querySelector('nav').setAttribute('aria-label', korean ? '프로필 및 언어' : 'Profiles and language');
-      document.querySelector('img').alt = korean
-        ? '남산서울타워를 배경으로 한강을 건너는 전철'
-        : 'A train crossing the Han River beneath N Seoul Tower';
-      languages.forEach(button => button.setAttribute('aria-pressed', button.lang === document.documentElement.lang));
+    const sectionOf = tab => tab.id.slice(4);
+
+    // Preserve the original home links (including #ko) and make each tab shareable.
+    function route(section, lang) {
+      if (section === 'people') return lang === 'ko' ? '#ko' : '#people';
+      return (lang === 'ko' ? '#ko/' : '#') + section;
     }
+
+    function render() {
+      const hash = location.hash.slice(1);
+      const lang = hash === 'ko' || hash.startsWith('ko/') ? 'ko' : 'en';
+      const section = hash.replace(/^ko\//, '');
+      const active = tabs.find(tab => sectionOf(tab) === section) || tabs[0];
+      document.documentElement.lang = lang;
+      const name = lang === 'ko' ? '하재현 · Jaehyun Ha | 중앙대학교' : 'Jaehyun Ha · 하재현 | Chung-Ang University';
+      document.title = active === tabs[0] ? name : active.textContent + ' | ' + name;
+
+      for (const tab of tabs) {
+        const selected = tab === active;
+        tab.setAttribute('aria-selected', selected);
+        tab.tabIndex = selected ? 0 : -1;
+        tab.href = route(sectionOf(tab), lang);
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+      }
+      languages.forEach(button => button.setAttribute('aria-pressed', button.lang === lang));
+    }
+
+    function navigate(hash) {
+      if (hash !== location.hash) history.pushState(null, '', hash);
+      render();
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        navigate(tab.hash);
+      });
+      tab.addEventListener('keydown', event => {
+        const destinations = {
+          ArrowRight: (i + 1) % tabs.length,
+          ArrowLeft: (i + tabs.length - 1) % tabs.length,
+          Home: 0, End: tabs.length - 1, ' ': i
+        };
+        if (!Object.hasOwn(destinations, event.key)) return;
+        event.preventDefault();
+        const next = tabs[destinations[event.key]];
+        navigate(next.hash);
+        next.focus();
+      });
+    });
     languages.forEach(button => button.addEventListener('click', () => {
-      if (document.documentElement.lang !== button.lang) location.hash = button.lang;
+      const active = tabs.find(tab => tab.getAttribute('aria-selected') === 'true');
+      if (document.documentElement.lang !== button.lang) navigate(route(sectionOf(active), button.lang));
     }));
-    window.addEventListener('hashchange', showLanguage);
-    showLanguage();
+    window.addEventListener('hashchange', render);
+    window.addEventListener('popstate', render);
     document.getElementById('year').textContent = new Date().getFullYear();
+    render();
   </script>
 </body>
 </html>
