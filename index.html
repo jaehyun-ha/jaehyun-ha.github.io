@@ -17,6 +17,11 @@
       color: var(--ink);
       background: white;
     }
+    /* Keep the centered navigation steady when a tab needs a vertical scrollbar. */
+    html { overflow-y: scroll; }
+    @supports (scrollbar-gutter: stable) {
+      html { overflow-y: auto; scrollbar-gutter: stable; }
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0 auto;
@@ -103,7 +108,7 @@
       [role="tab"] { font-size: 15px; min-height: 60px; }
       .languages { gap: 10px; font-size: 13px; }
     }
-    @media (max-width: 650px) {
+    @media (max-width: 720px) {
       body { width: 92%; position: relative; }
       nav { width: 100%; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
       [role="tab"] { font-size: clamp(12px, 3.35vw, 15px); letter-spacing: -.015em; min-height: 54px; }
@@ -120,9 +125,15 @@
       footer { padding-block: 20px; min-height: 60px; font-size: 12px; }
     }
 
-    @media (max-width: 349px) {
-      nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 6px; }
-      [role="tab"] { justify-self: center; min-height: 44px; font-size: 14px; }
+    @media (max-width: 475px) {
+      nav { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0; }
+      [role="tab"] {
+        grid-column: span 2;
+        justify-self: center;
+        min-height: 44px;
+        font-size: clamp(12px, 3.65vw, 15px);
+      }
+      #tab-teaching { grid-column: 2 / span 2; }
     }
 
     /* Home */
@@ -161,8 +172,84 @@
       #recent-list p { font-size: 14px; }
     }
 
+    /* Projects and funding */
+    .project-heading {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .project-heading h1 { font-size: clamp(36px, 5vw, 52px); }
+    .project-heading .ko h1 { font-size: clamp(30px, 4vw, 42px); }
+    .funding-heading {
+      font: normal clamp(29px, 3.4vw, 40px)/1.2 Georgia, "Times New Roman", serif;
+      letter-spacing: -.035em;
+      margin: 58px 0 0;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .funding-heading .ko {
+      font: 600 clamp(23px, 3vw, 32px)/1.3 "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    }
+    .funding-list { margin: 0; padding: 0; list-style: none; }
+    .project-row, .award-row {
+      display: grid;
+      grid-template-columns: clamp(157px, 16vw, 198px) minmax(0, 1fr);
+      line-height: 1.55;
+      padding-block: 25px;
+      border-bottom: 1px solid var(--line);
+      overflow-wrap: anywhere;
+      break-inside: avoid;
+    }
+    .project-row h2, .award-row h3 {
+      font-size: 18px;
+      line-height: 1.5;
+      letter-spacing: -.012em;
+      font-weight: 600;
+      margin: 0;
+      text-wrap: pretty;
+    }
+    .funding-list p { font-size: 15px; margin-top: 6px; color: var(--muted); }
+    .period, .amount {
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      font-size: 16px;
+      white-space: nowrap;
+    }
+    .project-role { display: block; margin-top: 5px; color: var(--accent); font-size: 14px; }
+    .award-row {
+      grid-template-columns: clamp(157px, 16vw, 198px) minmax(0, 1fr) auto;
+      padding-block: 18px;
+    }
+    .award-row h3 { font-size: 17px; }
+    .award-row p { margin-top: 3px; }
+    .amount { text-align: right; margin-left: 24px; }
+    .withdrawn { font-size: 14px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+    .award-row:last-child { border: none; }
+    @media (max-width: 760px) {
+      .project-heading { padding-bottom: 18px; }
+      .project-row, .award-row { display: block; padding-block: 20px; }
+      .project-row h2, .award-row h3 { font-size: 16px; }
+      .funding-list p, .amount { font-size: 14px; }
+      .period {
+        display: flex;
+        gap: 3px 16px;
+        flex-wrap: wrap;
+        align-items: baseline;
+        font-size: 14px;
+        margin-bottom: 6px;
+      }
+      .project-role { margin: 0; font-size: 13px; }
+      .amount { margin: 5px 0 0; text-align: left; }
+      .funding-heading { margin-top: 36px; padding-bottom: 16px; }
+    }
+    @media (max-width: 365px) {
+      .project-heading h1 { font-size: 32px; }
+    }
+
+    body:has(#panel-publication:not([hidden]), #panel-project:not([hidden])) main {
+      padding-top: clamp(36px, 6vh, 64px);
+    }
+
     /* Publication */
-    body:has(#panel-publication:not([hidden])) main { padding-top: clamp(36px,6vh,64px); }
     .pub-heading, .pub-categories { display: flex; align-items: center; flex-wrap: wrap; }
     .pub-heading { gap: 12px; justify-content: space-between; }
     .pub-heading h1 { font-size: clamp(36px,5vw,52px); }
@@ -273,6 +360,7 @@
       <a role="tab" id="tab-people" href="#people" aria-controls="panel-people" aria-selected="false" tabindex="-1">People</a>
       <a role="tab" id="tab-publication" href="#publication" aria-controls="panel-publication" aria-selected="false" tabindex="-1">Publication</a>
       <a role="tab" id="tab-project" href="#project" aria-controls="panel-project" aria-selected="false" tabindex="-1">Project</a>
+      <a role="tab" id="tab-teaching" href="#teaching" aria-controls="panel-teaching" aria-selected="false" tabindex="-1">Teaching</a>
       <a role="tab" id="tab-conference" href="#conference" aria-controls="panel-conference" aria-selected="false" tabindex="-1">Conference</a>
       <a role="tab" id="tab-service" href="#service" aria-controls="panel-service" aria-selected="false" tabindex="-1">Service</a>
     </nav>
@@ -629,7 +717,174 @@
         <button type="button" id="back-to-top"><span class="en">Back to top</span><span class="ko">맨 위로</span></button>
       </div>
     </section>
-    <section role="tabpanel" id="panel-project" aria-labelledby="tab-project" tabindex="0" hidden></section>
+    <section role="tabpanel" id="panel-project" aria-labelledby="tab-project" tabindex="0" hidden>
+      <div class="project-heading">
+        <div class="en" lang="en"><h1>Research projects</h1></div>
+        <div class="ko" lang="ko"><h1>연구과제</h1></div>
+      </div>
+      <ol class="funding-list">
+        <li class="project-row">
+          <div class="period">
+            <span><time datetime="2026-09">2026.09</time> – <time datetime="2032-08">2032.08</time></span>
+            <span class="project-role"><span class="en" lang="en">Co-Investigator</span><span class="ko" lang="ko">공동연구원</span></span>
+          </div>
+          <div>
+            <h2><span class="en" lang="en">The Rise and Decline of Cities and the Historical Paths of Spatial Inequality: Interpreting Urban Change in Korea through the Humanities and Social Sciences Using Historical Data and AI</span><span class="ko" lang="ko">도시의 흥망성쇠와 공간적 불평등의 역사적 경로: 역사적 자료와 인공지능을 활용한 한국 도시변화의 인문사회학적 해석</span></h2>
+            <p><span class="en" lang="en">National Research Foundation of Korea · Humanities and Social Sciences Research Institute Support Program, Basic Research Track</span><span class="ko" lang="ko">한국연구재단 · 인문사회연구소지원사업-순수학문형</span></p>
+          </div>
+        </li>
+        <li class="project-row">
+          <div class="period">
+            <span><time datetime="2026-09">2026.09</time> – <time datetime="2029-07">2029.07</time></span>
+            <span class="project-role"><span class="en" lang="en">Co-Investigator</span><span class="ko" lang="ko">공동연구원</span></span>
+          </div>
+          <div>
+            <h2><span class="en" lang="en">Developing a Pedestrian Environment Assessment System and a Universal Design Model for People with Limited Mobility Using Digital Twins and Generative AI</span><span class="ko" lang="ko">디지털 트윈과 생성형 인공지능 기반의 교통약자 보행환경 평가 시스템 및 유니버설디자인 모형 개발</span></h2>
+            <p><span class="en" lang="en">National Research Foundation of Korea · Global Interdisciplinary Research Program in the Humanities and Social Sciences</span><span class="ko" lang="ko">한국연구재단 · 글로벌인문사회융합연구지원사업</span></p>
+          </div>
+        </li>
+        <li class="project-row">
+          <div class="period">
+            <span><time datetime="2026-03">2026.03</time> – <time datetime="2031-02">2031.02</time></span>
+            <span class="project-role"><span class="en" lang="en">Principal Investigator</span><span class="ko" lang="ko">연구책임자</span></span>
+          </div>
+          <div>
+            <h2><span class="en" lang="en">Using AI Agents to Analyze Dynamic Accessibility and Resilience in Road Networks Integrating Travel, Logistics, and Climate</span><span class="ko" lang="ko">AI 에이전트 기반 통행·물류·기후 복합 도로 네트워크의 동적 접근성 및 회복력 분석 연구</span></h2>
+            <p><span class="en" lang="en">National Research Foundation of Korea · Individual Basic Research Program</span><span class="ko" lang="ko">한국연구재단 · 개인기초연구사업</span></p>
+          </div>
+        </li>
+        <li class="project-row">
+          <div class="period">
+            <span><time datetime="2026-03">2026.03</time> – <time datetime="2027-02">2027.02</time></span>
+            <span class="project-role"><span class="en" lang="en">Principal Investigator</span><span class="ko" lang="ko">연구책임자</span></span>
+          </div>
+          <div>
+            <h2 lang="en">Platform Urbanism and the Spatial Logic of Dark Stores: Evidence from Yogiyo in South Korea</h2>
+            <p><span class="en" lang="en">Chung-Ang University · International Collaborative Research Grant</span><span class="ko" lang="ko">중앙대학교 · 해외공동연구과제연구비</span></p>
+          </div>
+        </li>
+        <li class="project-row">
+          <div class="period">
+            <span><time datetime="2025-09">2025.09</time> – <time datetime="2027-08">2027.08</time></span>
+            <span class="project-role"><span class="en" lang="en">Principal Investigator</span><span class="ko" lang="ko">연구책임자</span></span>
+          </div>
+          <div>
+            <h2 lang="en">Food Access in the Platform Economy: Temporal, Nutritional, and Spatial Inequalities</h2>
+            <p><span class="en" lang="en">Chung-Ang University · New Faculty Research Grant</span><span class="ko" lang="ko">중앙대학교 · 신임교원연구비지원사업</span></p>
+          </div>
+        </li>
+        <li class="project-row">
+          <div class="period">
+            <span><time datetime="2015-03">2015.03</time> – <time datetime="2020-02">2020.02</time></span>
+            <span class="project-role"><span class="en" lang="en">Principal Investigator</span><span class="ko" lang="ko">연구책임자</span></span>
+          </div>
+          <div>
+            <h2><span class="en" lang="en">Modeling the Self-Organization of Urban Spatial Structure: Applying Complexity Theory to Urban Big Data</span><span class="ko" lang="ko">도시공간구조의 자기 조직화 모형 정립: 도시 빅데이터를 활용한 복잡성 이론의 적용</span></h2>
+            <p><span class="en" lang="en">National Research Foundation of Korea and Ministry of Education of Korea · Global Fellowship</span><span class="ko" lang="ko">한국연구재단·교육부 · 글로벌박사펠로우십사업</span></p>
+          </div>
+        </li>
+      </ol>
+
+      <h2 class="funding-heading"><span class="en" lang="en">Fellowships and grants</span><span class="ko" lang="ko">펠로우십 및 연구 지원</span></h2>
+      <ol class="funding-list">
+        <li class="award-row">
+          <div class="period">2025</div>
+          <div>
+            <h3><span lang="en">Travel Grant</span></h3>
+            <p lang="en">METRANS Consortium</p>
+          </div>
+          <div class="amount">$1,000</div>
+        </li>
+        <li class="award-row">
+          <div class="period">2025</div>
+          <div>
+            <h3><span lang="en">GSG Professional Development Fund</span></h3>
+            <p lang="en">University of Southern California</p>
+          </div>
+          <div class="amount">$500</div>
+        </li>
+        <li class="award-row">
+          <div class="period">2024</div>
+          <div>
+            <h3><span lang="en">Graduate School Oakley Endowed Fellowship</span></h3>
+            <p lang="en">University of Southern California</p>
+          </div>
+          <div class="amount">$40,000</div>
+        </li>
+        <li class="award-row">
+          <div class="period">2024</div>
+          <div>
+            <h3><span lang="en">Graduate School Travel/Research Award</span></h3>
+            <p lang="en">University of Southern California</p>
+          </div>
+          <div class="amount">$1,500</div>
+        </li>
+        <li class="award-row">
+          <div class="period">2024</div>
+          <div>
+            <h3><span lang="en">Healthy Aging and Resilient Places (HARP) Lab Summer Fellowship</span></h3>
+            <p lang="en">The University of Utah</p>
+          </div>
+          <div class="amount">$6,000</div>
+        </li>
+        <li class="award-row">
+          <div class="period">2024</div>
+          <div>
+            <h3><span lang="en">Frédéric Bastiat Fellowship</span></h3>
+            <p lang="en">Mercatus Center</p>
+          </div>
+          <div class="amount">$5,000</div>
+        </li>
+        <li class="award-row">
+          <div class="period">2024</div>
+          <div>
+            <h3><span lang="en">GSG Professional Development Fund</span></h3>
+            <p lang="en">University of Southern California</p>
+          </div>
+          <div class="amount">$500</div>
+        </li>
+        <li class="award-row">
+          <div class="period">2024</div>
+          <div>
+            <h3><span lang="en">Travel Grant</span></h3>
+            <p lang="en">METRANS Consortium</p>
+          </div>
+          <div class="amount">$250</div>
+        </li>
+        <li class="award-row">
+          <div class="period">2023</div>
+          <div>
+            <h3><span lang="en">Writing Summer Grant</span></h3>
+            <p lang="en">University of Southern California</p>
+          </div>
+          <div class="amount">$3,000</div>
+        </li>
+        <li class="award-row">
+          <div class="period">2020–2021</div>
+          <div>
+            <h3><span lang="en">Graduate Fellowship</span></h3>
+            <p lang="en">Sol Price School of Public Policy, University of Southern California</p>
+          </div>
+        </li>
+        <li class="award-row">
+          <div class="period">2019</div>
+          <div>
+            <h3><span lang="en">Global Competency Enhancement Grant</span></h3>
+            <p lang="en">National Research Foundation of Korea</p>
+          </div>
+          <div class="amount">$3,650</div>
+        </li>
+        <li class="award-row">
+          <div class="period">2018</div>
+          <div>
+            <h3><span lang="en">Korean-Swiss Science and Technology Program</span> <span class="withdrawn"><span class="en" lang="en">(Withdrawn)</span><span class="ko" lang="ko">(철회)</span></span></h3>
+            <p lang="en">Grant Agreement for Young Researchers’ Exchange Program between Korea and Switzerland</p>
+          </div>
+          <div class="amount">CHF 8,500<span class="en" lang="en"> / 3 months</span><span class="ko" lang="ko"> / 3개월</span></div>
+        </li>
+      </ol>
+    </section>
+    <section role="tabpanel" id="panel-teaching" aria-labelledby="tab-teaching" tabindex="0" hidden></section>
     <section role="tabpanel" id="panel-conference" aria-labelledby="tab-conference" tabindex="0" hidden></section>
     <section role="tabpanel" id="panel-service" aria-labelledby="tab-service" tabindex="0" hidden></section>
   </main>
@@ -754,7 +1009,7 @@
       const section = sectionOf(active);
       const suffix = section === 'publication' ? location.hash.split('publication')[1] : '';
       navigate(route(section, button.lang) + suffix);
-      if (section === 'publication') window.scrollTo(0, 0);
+      if (section === 'publication' || section === 'project') window.scrollTo(0, 0);
     }));
     document.getElementById('all-publications').addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
